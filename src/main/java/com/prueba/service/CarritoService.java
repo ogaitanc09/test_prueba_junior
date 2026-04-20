@@ -10,6 +10,10 @@ public class CarritoService {
             total = precio * cantidad;
         }
 
+        if( total <= 0){
+            throw new IllegalArgumentException("El total debe ser mayor a 0");
+        }
+
         return total;
     }
 
@@ -21,6 +25,10 @@ public class CarritoService {
             total = total - (total * descuento);
         }
 
+        if(descuento <= 0 ){
+            throw new IllegalArgumentException("El descuento debe ser mayor a 0");
+        }     
+        
         return total;
     }
 }
